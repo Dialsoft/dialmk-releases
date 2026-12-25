@@ -1,0 +1,14 @@
+{
+  "name": "DIALMK",
+  "description": "Magic Keys: locks that depend on who, where and when, for The Major BBS v10",
+  "version": "2.0.1",
+  "tag": "DIALMK-v2.0.1",
+  "published": "2026-12-25",
+  "setup": "https://github.com/Dialsoft/dialmk-releases/releases/download/DIALMK-v2.0.1/DIALMK-v2.0.1-Setup.exe",
+  "setup_size": 334788,
+  "zip": "https://github.com/Dialsoft/dialmk-releases/releases/download/DIALMK-v2.0.1/DIALMK-v2.0.1.zip",
+  "zip_size": 62271,
+  "release": "https://github.com/Dialsoft/dialmk-releases/releases/tag/DIALMK-v2.0.1",
+  "notes": "https://raw.githubusercontent.com/Dialsoft/dialmk-releases/main/RELEASE_NOTES.md",
+  "install": "https://raw.githubusercontent.com/Dialsoft/dialmk-releases/main/INSTALL.TXT"
+}

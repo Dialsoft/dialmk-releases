@@ -1,0 +1,100 @@
+DIALMK  Magic Keys for The Major BBS v10                  Install Guide  v2.0.1
+==============================================================================
+By Marc (Dialsoft) and Claude (Anthropic AI).
+Magic Keys 1.00 is Copyright 1995-1997 by Micro Magic.
+
+Magic Keys adds keys that depend on who, where and when.  Put one in any lock:
+_Y18 only opens for users of 18 and over, _PT1 only during prime time block 1,
+and _NKID only for users who do not have your KID key.
+
+INSTALLER (easiest)
+1. Shut the BBS down completely.
+2. Double-click DIALMK-v2.0.1-Setup.exe.  Windows may say "Windows protected
+   your PC" because the file is new and unsigned: click "More info", then
+   "Run anyway".
+3. Check the folder (C:\BBSV10) and click Install.
+4. Start the BBS.  Magic Keys loads by itself: no menu page.
+
+ZIP
+Shut the BBS down, unzip DIALMK-v2.0.1.zip into C:\BBSV10 keeping the
+folders, and start the BBS.  If you have a DIALMK.MSG with your own settings,
+first copy it to C:\BBSV10\OLD.MSG, and after unzipping run in C:\BBSV10:
+    DIALMK\DIALMRG OLD.MSG DIALMK.MSG DIALMK.MSG
+
+If you still have the original Micro Magic files (MM_MK.DLL, MM_MK.MDF),
+remove them.  Two modules can't share the same tags.
+
+CHECK IT LOADED
+The audit trail shows DIALMK LOADED with the number of keys that are on.
+
+THE KEYS
+    _PNname    on this menu page: _PNGAMLIB.  A page whose name begins with
+               ? opens every page lock.
+    _PPname    on a page right below this one: _PPGAMES
+    _Akey      has all of these keys: _APAY_AIBM
+    _Okey      has any of these keys: _OPAY_OSUB
+    _Nkey      does not have this key: _NKID
+    _SF _SM    sex
+    _Y18       18 and over        _Y1319    13 to 19
+    _G3        channel group 3    _G36E     group 3, 6 or 14 (10-16 = A-G)
+    _C05       channel 05         _C0507    channels 05 to 07 (hexadecimal)
+    _X         class is exempt from credits
+    _M         has more credits than the minimum you set
+    _B9600     connected at 9600 or faster
+    _D1234     Monday to Thursday (0 = Sunday)
+    _TOD1808   from 6 PM until 8 AM
+    _PT1       in prime time block 1 (to 5), which you define in the settings
+
+COMBINING THEM
+Put the AND or OR tag in front of EVERY part:
+    _A_Y18_APAY      18 and over AND the PAY key
+    _OPAY_O_NKID     the PAY key OR no KID key
+    _N_C0507         not on channels 05 to 07
+A lock field usually holds 15 characters.  Keep an eye on the length: a lock
+that is cut off means something else.
+
+TRY A LOCK FIRST (needs the SYSOP key)
+    /MK                        every key and what it sees about you
+    /MKTEST _A_Y18_APAY        try a lock on yourself
+    /MKTEST _Y18 Joe Boo       try it on somebody who is online
+    /MKDBG                     log every check to DIALMK\DIALMK.LOG, on/off
+Master Key holders open nearly everything, so test with an ordinary account
+as well.
+
+GOOD TO KNOW
+- What can't be known keeps the door shut: no birthday on file means _Y18
+  stays shut, and so does _N_Y0012.
+- An age over 99 is not believed.  The BBS reads birthdays with a two digit
+  year as 19xx, so a child born in 2015 can be on file as born in 1915.
+- Magic Keys are about somebody who is online.  When the BBS asks about a
+  user who is offline, the answer is no.
+- A Master Key holder does not pass a lock that BEGINS with _N, unless you
+  set "NOT affects Master Key?" to NO.
+
+SETTINGS
+In the BBS's configuration, under "Magic Keys".  Restart the BBS afterwards.
+The tags (_Y and so on) can be changed if another module uses the same.
+
+WHAT GETS INSTALLED
+    C:\BBSV10\DIALMK.DLL   the module
+    C:\BBSV10\DIALMK.MDF   module definition
+    C:\BBSV10\DIALMK.MSG   settings and texts
+    C:\BBSV10\DIALMK\      this guide, release notes, DIALMRG.EXE (keeps
+                           your settings), uninstaller, log, backups
+Setup also adds one entry to Windows Settings > Apps.
+
+UNINSTALL
+Take the Magic Keys out of your locks first: without the module they stay
+shut for everybody but Master Key holders.  Shut the BBS down, then use
+Windows Settings > Apps, or run C:\BBSV10\DIALMK\DIALUNIN.EXE.
+
+SOURCES
+    The Major BBS v10 module SDK and Server Developer's Guide (chapter 5,
+      "Registerable Pseudo-Keys"; global commands; user account birth date)
+      https://github.com/TheMajorBBS/MBBS-v10-module-SDK
+    Magic Keys 1.00 and its manual (Micro Magic, 1997)
+
+CREDITS
+    Micro Magic              Magic Keys 1.00
+    Marc (Dialsoft)          direction, board for testing
+    Claude (Anthropic AI)    code of 2.x, builds and tests
